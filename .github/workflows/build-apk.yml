@@ -6,12 +6,33 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
 
-      - uses: cemcoe/web-to-apk-action@v1
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v4
+
+      - name: Create package.json
+        run: |
+          cat > package.json <<'EOF'
+          {
+            "name": "doosti",
+            "version": "1.0.0",
+            "private": true
+          }
+          EOF
+
+      - name: Build Android APK
+        uses: cemcoe/web-to-apk-action@v1
         with:
           app_name: "Doosti"
           app_id: "com.doosti.app"
           build_command: "true"
           web_dir: "."
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Doosti-APK
+          path: app-release.apk
+          if-no-files-found: error
+          
