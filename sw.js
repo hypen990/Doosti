@@ -1,0 +1,4 @@
+self.addEventListener('install',e=>e.waitUntil(caches.open('trips-v9').then(c=>c.addAll(['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-mono.png']))));
+self.addEventListener('fetch',e=>{if(new URL(e.request.url).hostname==='tile.openstreetmap.org'){
+e.respondWith(caches.open('tiles').then(async c=>{const hit=await c.match(e.request);if(hit)return hit;const r=await fetch(e.request);if(r.ok){await c.put(e.request,r.clone());c.keys().then(k=>{if(k.length>600)c.delete(k[0])})}return r}));return}if(e.request.method!=='GET'||new URL(e.request.url).origin!==location.origin)return;
+e.respondWith(fetch(e.request).then(r=>{const c=r.clone();caches.open('trips-v9').then(k=>k.put(e.request,c));return r}).catch(()=>caches.match(e.request)))});
