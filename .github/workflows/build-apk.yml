@@ -1,0 +1,17 @@
+name: Build Doosti APK
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: cemcoe/web-to-apk-action@v1
+        with:
+          app_name: "Doosti"
+          app_id: "com.doosti.app"
+          build_command: "true"
+          web_dir: "."
